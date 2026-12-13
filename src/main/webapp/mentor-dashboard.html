@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Dashboard - Mentor Connect</title>
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Mentor Connect</h1>
+                <p>Mentor Dashboard</p>
+            </div>
+
+            <button type="button" onclick="logout()">Logout</button>
+        </header>
+
+        <main>
+            <h2>Welcome, Mentor!</h2>
+            <p>Manage your assigned students and communication.</p>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>My Profile</h3>
+                    <p>View your profile details</p>
+                    <button type="button"
+        onclick="window.location.href='mentorProfile'">
+    View Profile
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>My Students</h3>
+                    <p>View your assigned students</p>
+                    <button type="button"
+        onclick="window.location.href='myStudents'">
+    View Students
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Admin Announcements</h3>
+                    <p>View admin announcements</p>
+                    <button type="button"
+        onclick="window.location.href='viewAnnouncements'">
+    View Announcements
+</button>
+                </div>
+
+                <div class="card">
+    <h3>Communication Center</h3>
+    <p>Connect with your assigned students</p>
+    <button type="button"
+            onclick="window.location.href='mentor-communication.html'">
+        Go to Communication
+    </button>
+</div>
+
+		<div class="card">
+    <h3>Student Progress</h3>
+    <p>View and manage your assigned students' academic progress</p>
+    <button type="button"
+            onclick="window.location.href='mentor-progress.html'">
+        View Student Progress
+    </button>
+</div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

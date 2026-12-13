@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mentor Communication - Mentor Connect</title>
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #F3F8F6;
+    min-height: 100vh;
+}
+
+.header {
+    background: #155E63;
+    color: white;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.back-button {
+    background: white;
+    color: #155E63;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.communication-container {
+    max-width: 900px;
+    width: 100%;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.communication-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(21, 94, 99, 0.08);
+}
+
+.communication-card h3 {
+    color: #155E63;
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #C9DAD7;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #69AAA0;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.action-button {
+    background: #155E63;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #104B4F;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 18px;
+        flex-wrap: wrap;
+    }
+
+    .communication-container {
+        padding: 0 15px;
+    }
+
+    .communication-card {
+        padding: 20px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Communication Center</h2>
+
+        <button class="back-button" type="button"
+                onclick="window.location.href='mentor-dashboard.html'">
+            Back to Dashboard
+        </button>
+    </div>
+
+    <div class="communication-container">
+
+        <!-- Select Student -->
+
+        <div class="communication-card">
+
+            <h3>Select Student</h3>
+
+            <select id="viewStudent" required>
+                <option value="">Select Student</option>
+            </select>
+
+        </div>
+
+        <!-- Send Message -->
+
+        <div class="communication-card">
+
+            <h3>Send Message to Student</h3>
+            <p id="successMessage"
+   style="display:none; color:#155E63; font-weight:bold;">
+    Message Sent Successfully!
+</p>
+
+            <form action="sendMentorMessage" method="post"
+                  onsubmit="return prepareMessage()">
+
+                <input type="hidden" id="sendStudent" name="studentId">
+
+                <textarea name="message"
+                          placeholder="Enter your message"
+                          required></textarea>
+
+                <button class="action-button" type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Messages from Student -->
+
+        <div class="communication-card">
+
+            <h3>Messages from Student</h3>
+
+            <button class="action-button" type="button"
+                    onclick="viewStudentMessages()">
+                View Messages
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("sent") === "success") {
+        document.getElementById("successMessage").style.display = "block";
+    }
+
+        fetch('mentorStudentList')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("viewStudent").innerHTML += data;
+            })
+            .catch(error => {
+                alert("Unable to load students!");
+            });
+
+
+        function prepareMessage() {
+
+            let studentId = document.getElementById("viewStudent").value;
+
+            if (studentId === "") {
+                alert("Please select a student!");
+                return false;
+            }
+
+            document.getElementById("sendStudent").value = studentId;
+
+            return true;
+        }
+
+
+        function viewStudentMessages() {
+
+            let studentId = document.getElementById("viewStudent").value;
+
+            if (studentId === "") {
+                alert("Please select a student!");
+                return;
+            }
+
+            window.location.href = "mentorMessages?studentId=" + studentId;
+        }
+
+    </script>
+
+</body>
+</html>

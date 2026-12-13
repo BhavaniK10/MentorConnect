@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Student - Mentor Connect</title>
+
+    <style>
+        
+body {
+    font-family: Arial, sans-serif;
+    background: #F3F8F6;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    width: 400px;
+    max-width: 90%;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(21, 94, 99, 0.09);
+}
+
+h2 {
+    text-align: center;
+    color: #155E63;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    color: #334B4D;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    box-sizing: border-box;
+    border: 1px solid #C9DAD7;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #69AAA0;
+}
+
+.password-container {
+    display: flex;
+    align-items: center;
+    margin-top: 6px;
+    border: 1px solid #C9DAD7;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.password-container input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    margin: 0;
+}
+
+.password-container button {
+    width: auto;
+    margin: 0;
+    padding: 10px;
+    background: white;
+    color: #155E63;
+    border: none;
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    background: #155E63;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: #104B4F;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #155E63;
+    text-decoration: none;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Register New Student</h2>
+
+        <form action="registerStudent" method="post">
+
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+
+            <div class="password-container">
+                <input type="password" id="password" name="password" required>
+
+                <button type="button" id="toggleBtn" onclick="togglePassword()">
+                    Show
+                </button>
+            </div>
+
+            <label>Department</label>
+            <input type="text" name="department" required>
+
+            <label>Year of Study</label>
+            <input type="number" name="year" min="1" max="5" required>
+
+            <button type="submit">Register Student</button>
+
+        </form>
+
+        <a class="back" href="admin-dashboard.html">Back to Dashboard</a>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            var password = document.getElementById("password");
+            var button = document.getElementById("toggleBtn");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

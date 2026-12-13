@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Connect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Mentor Connect</h1>
+        <p>Connecting Students and Mentors</p>
+
+        <h2>Login</h2>
+
+        <form action="login" method="post">
+
+            <label>Email:</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password:</label>
+
+            <div class="password-box">
+                <input type="password" id="password"
+                       name="password"
+                       placeholder="Enter your password" required>
+
+                <button type="button"
+                        onclick="togglePassword()"
+                        id="eyeIcon">Show</button>
+            </div>
+
+            <label>Select Role:</label>
+
+            <select name="role" required>
+                <option value="">Choose your role</option>
+                <option value="admin">Admin</option>
+                <option value="mentor">Mentor</option>
+                <option value="student">Student</option>
+            </select>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const eyeIcon = document.getElementById("eyeIcon");
+
+            if (password.type === "password") {
+                password.type = "text";
+                eyeIcon.textContent = "Hide";
+            } else {
+                password.type = "password";
+                eyeIcon.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

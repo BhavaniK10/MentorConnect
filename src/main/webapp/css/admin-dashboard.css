@@ -1,0 +1,183 @@
+
+@charset "UTF-8";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #F3F8F6;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    background: #155E63;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+    color: #D5EAE6;
+}
+
+.dashboard-header button {
+    background: white;
+    color: #155E63;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+main {
+    padding: 35px 40px;
+}
+
+main h2 {
+    color: #234B4E;
+    margin-bottom: 8px;
+}
+
+main > p {
+    color: #647875;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(21, 94, 99, 0.08);
+}
+
+.card h3 {
+    color: #155E63;
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.card p {
+    color: #647875;
+    font-size: 14px;
+    min-height: 35px;
+}
+
+.card button {
+    width: 100%;
+    padding: 11px;
+    background: #155E63;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.card button:hover {
+    background: #104B4F;
+}
+
+.dashboard-header button:hover {
+    background: #E5F3EF;
+}
+
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        padding: 18px;
+    }
+
+    main {
+        padding: 25px 18px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Communication Page */
+
+.communication-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+.communication-container .card {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.communication-container select,
+.communication-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #C9DAD7;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.communication-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.communication-container select:focus,
+.communication-container textarea:focus {
+    outline: none;
+    border-color: #69AAA0;
+}
+
+.communication-container button {
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .communication-container {
+        padding: 0 15px;
+        margin: 20px auto;
+    }
+
+    .dashboard-header {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}

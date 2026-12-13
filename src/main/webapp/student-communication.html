@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Communication - Mentor Connect</title>
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F3F8F6;
+}
+
+.communication-header {
+    background-color: #155E63;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.communication-header h2 {
+    margin: 0;
+}
+
+.communication-header button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: #155E63;
+    cursor: pointer;
+}
+
+.communication-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.communication-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(21, 94, 99, 0.08);
+}
+
+.communication-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #155E63;
+}
+
+.communication-card textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #C9DAD7;
+    border-radius: 5px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+.communication-card textarea:focus {
+    outline: none;
+    border-color: #69AAA0;
+}
+
+.communication-card button {
+    margin-top: 15px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #155E63;
+    color: white;
+    cursor: pointer;
+}
+
+.communication-card button:hover {
+    background-color: #104B4F;
+}
+
+#mentorDetails {
+    color: #334B4D;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .communication-header {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .communication-header h2 {
+        font-size: 19px;
+    }
+
+    .communication-container {
+        margin: 25px auto;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="communication-header">
+        <h2>Communication Center</h2>
+
+        <button type="button"
+                onclick="window.location.href='student-dashboard.html'">
+            Back to Dashboard
+        </button>
+    </div>
+
+    <div class="communication-container">
+
+        <div class="communication-card">
+            <h3>Your Assigned Mentor</h3>
+
+            <div id="mentorDetails">
+                Loading mentor details...
+            </div>
+        </div>
+
+        <div class="communication-card">
+            <h3>Send Message to Mentor</h3>
+            <p id="successMessage"
+   style="display:none; color:green; font-weight:bold;">
+   Message Sent Successfully!
+</p>
+
+            <form action="sendStudentMessage" method="post">
+                <textarea name="message"
+                          placeholder="Enter your message"
+                          required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <div class="communication-card">
+            <h3>Messages from Mentor</h3>
+
+            <button type="button"
+                    onclick="window.location.href='studentMessages'">
+                View Messages
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("sent") === "success") {
+        document.getElementById("successMessage").style.display = "block";
+    }
+        fetch('studentMentorDetails')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("mentorDetails").innerHTML = data;
+            })
+            .catch(error => {
+                document.getElementById("mentorDetails").innerHTML =
+                    "Unable to load mentor details.";
+            });
+    </script>
+
+</body>
+</html>

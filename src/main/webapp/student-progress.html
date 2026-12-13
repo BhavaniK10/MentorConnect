@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress - Mentor Connect</title>
+    <link rel="stylesheet" href="css/progress.css">
+
+    <style>
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: white;
+            margin-top: 15px;
+        }
+
+        .marks-table th,
+        .marks-table td {
+            padding: 12px 8px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #dce8e5;
+            overflow-wrap: break-word;
+        }
+
+        .marks-table th {
+            background: #155E63;
+            color: white;
+        }
+
+        .marks-table th:first-child,
+        .marks-table td:first-child {
+            text-align: left;
+            width: 18%;
+        }
+
+        .marks-table th:last-child,
+        .marks-table td:last-child {
+            width: 15%;
+        }
+
+        .marks-table button {
+            margin: 3px;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 650px) {
+            .marks-table {
+                min-width: 650px;
+            }
+        }
+        
+        
+.marks-table th:last-child,
+.marks-table td:last-child {
+    width: 20%;
+    min-width: 110px;
+    padding: 8px 4px;
+}
+
+.marks-table td:last-child button {
+    width: 100%;
+    max-width: 110px;
+    white-space: normal;
+    padding: 8px 5px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+	
+#semesterContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.semester-card {
+    width: 100%;
+}
+	
+        
+    </style>
+</head>
+
+<body>
+
+<div class="progress-container">
+
+    <header class="progress-header">
+        <div>
+            <h1>Mentor Connect</h1>
+            <p>My Academic Progress</p>
+        </div>
+
+        <button type="button"
+            onclick="window.location.href='student-dashboard.html'">
+            Back to Dashboard
+        </button>
+    </header>
+
+    <main>
+
+        <h2>My Progress</h2>
+        <p>View and manage your semester-wise academic performance.</p>
+
+        <section class="summary-card">
+            <h3>Overall Percentage</h3>
+            <h2 id="overallPercentage">0%</h2>
+        </section>
+
+        <div id="semesterContainer">
+
+            <section class="semester-card">
+                <h3>Semester 1</h3>
+                <p>Total: <span id="total1">0 / 0</span></p>
+                <p>Percentage: <span id="percentage1">0%</span></p>
+                <p>Status: <span id="status1">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(1)">Add Marks</button>
+                <div id="marks1"></div>
+            </section>
+
+            <section class="semester-card">
+                <h3>Semester 2</h3>
+                <p>Total: <span id="total2">0 / 0</span></p>
+                <p>Percentage: <span id="percentage2">0%</span></p>
+                <p>Status: <span id="status2">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(2)">Add Marks</button>
+                <div id="marks2"></div>
+            </section>
+
+            <section class="semester-card">
+                <h3>Semester 3</h3>
+                <p>Total: <span id="total3">0 / 0</span></p>
+                <p>Percentage: <span id="percentage3">0%</span></p>
+                <p>Status: <span id="status3">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(3)">Add Marks</button>
+                <div id="marks3"></div>
+            </section>
+
+            <section class="semester-card">
+                <h3>Semester 4</h3>
+                <p>Total: <span id="total4">0 / 0</span></p>
+                <p>Percentage: <span id="percentage4">0%</span></p>
+                <p>Status: <span id="status4">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(4)">Add Marks</button>
+                <div id="marks4"></div>
+            </section>
+
+            <section class="semester-card">
+                <h3>Semester 5</h3>
+                <p>Total: <span id="total5">0 / 0</span></p>
+                <p>Percentage: <span id="percentage5">0%</span></p>
+                <p>Status: <span id="status5">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(5)">Add Marks</button>
+                <div id="marks5"></div>
+            </section>
+
+            <section class="semester-card">
+                <h3>Semester 6</h3>
+                <p>Total: <span id="total6">0 / 0</span></p>
+                <p>Percentage: <span id="percentage6">0%</span></p>
+                <p>Status: <span id="status6">No Marks Added</span></p>
+                <button type="button" onclick="addMarks(6)">Add Marks</button>
+                <div id="marks6"></div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script>
+
+let progressData = [];
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+
+    });
+}
+
+function loadProgress() {
+
+    fetch('studentProgress')
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Unable to fetch marks");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            progressData = data;
+
+            let overallMarks = 0;
+            let overallMax = 0;
+
+            for (let semester = 1; semester <= 6; semester++) {
+
+                let semesterData = data.filter(
+                    mark => Number(mark.semester) === semester
+                );
+
+                let total = 0;
+                let maxTotal = 0;
+                let html = "";
+
+                if (semesterData.length > 0) {
+
+                    html = `
+                        <div class="table-wrapper">
+                            <table class="marks-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>University Exam</th>
+                                        <th>Internal</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+
+                    semesterData.forEach(mark => {
+
+                        total += Number(mark.marks);
+                        maxTotal += Number(mark.maxMarks);
+
+                        html += `
+                            <tr>
+                                <td>${escapeHTML(mark.subject)}</td>
+
+                                <td>
+                                    ${Number(mark.universityMarks).toFixed(2)} / 75
+                                </td>
+
+                                <td>
+                                    ${Number(mark.internalMarks).toFixed(2)} / 25
+                                </td>
+
+                                <td>
+                                    ${Number(mark.marks).toFixed(2)} / 100
+                                </td>
+
+                                <td>${escapeHTML(mark.status)}</td>
+
+                                <td>
+                                    <button type="button"
+                                        onclick="editMarks(${mark.markId})">
+                                        Edit Marks
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+
+                    });
+
+                    html += `
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+
+                } else {
+
+                    html = "<p>No subject marks added yet.</p>";
+
+                }
+
+                let percentage = maxTotal > 0
+                    ? (total / maxTotal) * 100
+                    : 0;
+
+                let status = "No Marks Added";
+
+                if (semesterData.length > 0) {
+
+                    status = semesterData.every(
+                        mark => mark.status === "Verified"
+                    ) ? "Verified" : "Pending";
+
+                }
+
+                document.getElementById("total" + semester).textContent =
+                    total.toFixed(2) + " / " + maxTotal;
+
+                document.getElementById("percentage" + semester).textContent =
+                    percentage.toFixed(2) + "%";
+
+                document.getElementById("status" + semester).textContent =
+                    status;
+
+                document.getElementById("marks" + semester).innerHTML =
+                    html;
+
+                overallMarks += total;
+                overallMax += maxTotal;
+
+            }
+
+            let overallPercentage = overallMax > 0
+                ? (overallMarks / overallMax) * 100
+                : 0;
+
+            document.getElementById("overallPercentage").textContent =
+                overallPercentage.toFixed(2) + "%";
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+            alert("Unable to load academic progress. Please try again.");
+
+        });
+
+}
+
+function addMarks(semester) {
+
+    let subject = prompt("Enter Subject Name:");
+
+    if (subject === null || subject.trim() === "") {
+        return;
+    }
+
+    let universityMarks = prompt(
+        "Enter University Exam Marks (Out of 75):"
+    );
+
+    if (universityMarks === null || universityMarks.trim() === "") {
+        return;
+    }
+
+    let internalMarks = prompt(
+        "Enter Internal Marks (Out of 25):"
+    );
+
+    if (internalMarks === null || internalMarks.trim() === "") {
+        return;
+    }
+
+    universityMarks = Number(universityMarks);
+    internalMarks = Number(internalMarks);
+
+    if (
+        !Number.isFinite(universityMarks) ||
+        !Number.isFinite(internalMarks) ||
+        universityMarks < 0 || universityMarks > 75 ||
+        internalMarks < 0 || internalMarks > 25
+    ) {
+
+        alert("Please enter valid marks. University: 0-75, Internal: 0-25.");
+        return;
+
+    }
+
+    saveMarks(
+        semester,
+        subject.trim(),
+        universityMarks,
+        internalMarks
+    );
+
+}
+
+function editMarks(markId) {
+
+    let mark = progressData.find(
+        item => Number(item.markId) === Number(markId)
+    );
+
+    if (!mark) {
+
+        alert("Mark details not found.");
+        return;
+
+    }
+
+    let universityMarks = prompt(
+        "Edit University Exam Marks (Out of 75):",
+        mark.universityMarks
+    );
+
+    if (universityMarks === null) {
+        return;
+    }
+
+    let internalMarks = prompt(
+        "Edit Internal Marks (Out of 25):",
+        mark.internalMarks
+    );
+
+    if (internalMarks === null) {
+        return;
+    }
+
+    universityMarks = Number(universityMarks);
+    internalMarks = Number(internalMarks);
+
+    if (
+        !Number.isFinite(universityMarks) ||
+        !Number.isFinite(internalMarks) ||
+        universityMarks < 0 || universityMarks > 75 ||
+        internalMarks < 0 || internalMarks > 25
+    ) {
+
+        alert("Please enter valid marks. University: 0-75, Internal: 0-25.");
+        return;
+
+    }
+
+    saveMarks(
+        mark.semester,
+        mark.subject,
+        universityMarks,
+        internalMarks
+    );
+
+}
+
+function saveMarks(semester, subject, universityMarks, internalMarks) {
+
+    let formData = new URLSearchParams();
+
+    formData.append("semester", semester);
+    formData.append("subject", subject);
+    formData.append("universityMarks", universityMarks);
+    formData.append("internalMarks", internalMarks);
+
+    fetch("saveProgress", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body: formData.toString()
+
+    })
+
+    .then(response => response.text().then(message => {
+
+        if (!response.ok) {
+            throw new Error(message);
+        }
+
+        return message;
+
+    }))
+
+    .then(message => {
+
+        alert(message);
+        loadProgress();
+
+    })
+
+    .catch(error => {
+
+        alert(error.message);
+
+    });
+
+}
+
+loadProgress();
+
+</script>
+
+</body>
+</html>

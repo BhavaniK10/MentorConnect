@@ -1,0 +1,119 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F3F8F6;
+    color: #234B4E;
+}
+
+.progress-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.progress-header {
+    background: #155E63;
+    color: white;
+    padding: 22px 28px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-header h1 {
+    margin-bottom: 6px;
+}
+
+.progress-header button,
+.semester-card button {
+    background: #69AAA0;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.progress-header button:hover,
+.semester-card button:hover {
+    background: #4D9188;
+}
+
+main {
+    margin-top: 30px;
+}
+
+main > h2 {
+    margin-bottom: 8px;
+}
+
+main > p {
+    margin-bottom: 25px;
+    color: #557477;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 5px solid #69AAA0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.summary-card h2 {
+    margin-top: 10px;
+    color: #155E63;
+    font-size: 30px;
+}
+
+#semesterContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.semester-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.semester-card h3 {
+    color: #155E63;
+    margin-bottom: 15px;
+}
+
+.semester-card p {
+    margin-bottom: 10px;
+}
+
+.semester-card button {
+    margin-top: 8px;
+}
+
+@media (max-width: 650px) {
+    .progress-container {
+        width: 94%;
+    }
+
+    .progress-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #semesterContainer {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Announcement - Mentor Connect</title>
+    <link rel="stylesheet" href="css/add-announcement.css">
+</head>
+
+<body>
+
+    <div class="announcement-container">
+
+        <h2>Create Announcement</h2>
+
+        <form action="addAnnouncement" method="post">
+
+            <label>Announcement Title</label>
+            <input type="text" name="title" required>
+
+            <label>Announcement Message</label>
+            <textarea name="message" rows="5" required></textarea>
+
+            <button type="submit">Publish Announcement</button>
+
+        </form>
+
+        <a class="back-link" href="admin-dashboard.html">Back to Dashboard</a>
+
+        <p id="successMessage"></p>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has("success")) {
+            document.getElementById("successMessage").innerText =
+                "Announcement published successfully!";
+        }
+    </script>
+
+</body>
+</html>

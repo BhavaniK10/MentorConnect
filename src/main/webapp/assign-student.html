@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Students - Mentor Connect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #F3F8F6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #FFFFFF;
+            width: 400px;
+            max-width: 90%;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(21, 94, 99, 0.10);
+        }
+
+        h2 {
+            text-align: center;
+            color: #155E63;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #234B4E;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #C9DAD7;
+            border-radius: 5px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #69AAA0;
+            box-shadow: 0 0 4px rgba(105, 170, 160, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #155E63;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #104B4F;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Assign Student to Mentor</h2>
+
+        <form action="assignStudent" method="post">
+
+            <label>Student ID:</label>
+            <input type="number" name="studentId" required>
+
+            <label>Mentor ID:</label>
+            <input type="number" name="mentorId" required>
+
+            <button type="submit">Assign Student</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

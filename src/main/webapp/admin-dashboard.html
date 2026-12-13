@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mentor Connect</title>
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Mentor Connect</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <button type="button" onclick="logout()">Logout</button>
+        </header>
+
+        <main>
+            <h2>Welcome, Admin!</h2>
+            <p>Manage students, mentors and assignments.</p>
+
+            <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Students</h3>
+                    <p>View and manage students</p>
+                    <button type="button"
+        onclick="window.location.href='viewStudents'">
+    View Students
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Mentors</h3>
+                    <p>View and manage mentors</p>
+                    <button type="button"
+        onclick="window.location.href='viewMentors'">
+    View Mentors
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Register Student</h3>
+                    <p>Add a new student</p>
+                    <button type="button"
+        onclick="window.location.href='register-student.html'">
+    Register Student
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Register Mentor</h3>
+                    <p>Add a new mentor</p>
+                    <button type="button"
+    onclick="window.location.href='register-mentor.html'">
+    Register Mentor
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Assign Students</h3>
+                    <p>Assign students to mentors</p>
+                    <button type="button"
+        onclick="window.location.href='assignStudent'">
+    Assign Students
+</button>
+                </div>
+				
+				<div class="card">
+    <h3>View Assignments</h3>
+    <p>View students assigned to mentors</p>
+    <button type="button"
+            onclick="window.location.href='viewAssignments'">
+        View Assignments
+    </button>
+</div>
+				
+                <div class="card">
+    <h3>Announcements</h3>
+    <p>Post updates for everyone</p>
+    <button type="button"
+            onclick="window.location.href='add-announcement.html'">
+        Create Announcement
+    </button>
+</div>
+
+		
+<div class="card">
+
+    <h3>Announcement History</h3>
+
+    <p>View previously published announcements</p>
+
+    <button type="button"
+            onclick="window.location.href='viewAnnouncements'">
+        View Announcements
+    </button>
+
+</div>
+		
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
